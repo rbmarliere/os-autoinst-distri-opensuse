@@ -138,11 +138,12 @@ sub setup_repos
     }
 
     if ($collection =~ m{^net(/|$)}) {
+        # SLE 16.x maps to the repo of the same name, e.g. VERSION=16.1 -> .../16.1/
         my $version;
         if (is_tumbleweed()) {
             $version = 'openSUSE_Factory';
         } elsif (is_sle('>=16.0')) {
-            $version = '16.0';
+            $version = get_var('VERSION');
         }
         if ($version) {
             # ipv6toolkit netsniff-ng ndisc6 dropwatch
